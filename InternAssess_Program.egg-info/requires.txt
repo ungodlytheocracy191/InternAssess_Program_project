@@ -1,0 +1,7 @@
+PyQt5
+
+[dev]
+pytest
+PyQt5
+setuptools
+wheel

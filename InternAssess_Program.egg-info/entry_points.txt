@@ -1,0 +1,2 @@
+[console_scripts]
+workinator = InternAssess_Program.IA_Program:main
