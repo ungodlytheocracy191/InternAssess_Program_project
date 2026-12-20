@@ -7,6 +7,7 @@ from PyQt5.QtWidgets import (
 from PyQt5.QtGui import (QFont)
 
 from instr import *
+from screenCustomize import *
 
 class MyApp(QWidget):
     def __init__(self):
@@ -23,11 +24,11 @@ class MyApp(QWidget):
 
     def initUI(self):
         #Creates graphic elements
-        self.btn_start = QPushButton(txt_start, self)
-        self.btn_about = QPushButton(txt_about, self)
-        self.btn_customize = QPushButton(txt_customize, self)
-        self.btn_quit = QPushButton(txt_quit, self)
-        self.hello_text = QLabel(txt_hello)
+        self.btn_start = QPushButton(txtMenu_start, self)
+        self.btn_about = QPushButton(txtMenu_about, self)
+        self.btn_customize = QPushButton(txtMenu_customize, self)
+        self.btn_quit = QPushButton(txtMenu_quit, self)
+        self.hello_text = QLabel(txtMenu_hello)
         
         self.layout_line = QVBoxLayout()
         self.hello_text.setFont(QFont('Arial', 25))
@@ -49,18 +50,15 @@ class MyApp(QWidget):
         QMessageBox.information(self, "About the Workinator", "A program that helps you manage your work and tasks efficiently. <br> <br> DECOMPOSE TASKS into micro-tasks, which you can complete at your own pace! <br> <br> WORK-ORIENTED TIMERS split working by the Pomodoro technique to structure your sessions!")
 
     def customize_click(self):
-        QMessageBox.information(self, "Customization options go here")
+        QMessageBox.information(self, "Customize", "Customization options go here")
 
     def start_click(self):
-        self.start_window = QWidget()
-        self.start_window.setWindowTitle("Workinator")
-        layout = QVBoxLayout(self.start_window)
-        layout.addWidget(QLabel("Welcome!"))
-        self.start_window.show()
+        self.startWindow = screenCustomize()
+        self.hide()
 
     # ''' sets what the window will look like (label, size, location) '''
     def set_appear(self):
-        self.setWindowTitle(txt_hello)
+        self.setWindowTitle(txtMenu_hello)
         self.resize(win_width, win_height)
         self.move(win_x, win_y)
 
