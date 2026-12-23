@@ -3,13 +3,14 @@ from PyQt5.QtCore import Qt
 from PyQt5.QtWidgets import (
     QApplication, QWidget, QHBoxLayout, QVBoxLayout, QGroupBox, 
     QRadioButton, QPushButton, QLabel, QListWidget, QLineEdit, 
-    QMessageBox)
+    QMessageBox, QStackedWidget)
+from PyQt5.QtGui import (QDoubleValidator, QIntValidator, QFont)
 from PyQt5.QtGui import (QFont)
 
 from instr import *
 from screenCustomize import *
 
-class MyApp(QWidget):
+class screenMain(QWidget):
     def __init__(self):
         #Window where the greeting is located in
         super().__init__()
@@ -50,11 +51,11 @@ class MyApp(QWidget):
         QMessageBox.information(self, "About the Workinator", "A program that helps you manage your work and tasks efficiently. <br> <br> DECOMPOSE TASKS into micro-tasks, which you can complete at your own pace! <br> <br> WORK-ORIENTED TIMERS split working by the Pomodoro technique to structure your sessions!")
 
     def customize_click(self):
-        QMessageBox.information(self, "Customize", "Customization options go here")
+        self.startWindow = screenCustomize(self.show)
+        self.hide()
 
     def start_click(self):
-        self.startWindow = screenCustomize()
-        self.hide()
+        QMessageBox.information(self, "Hi", "Hi")
 
     # ''' sets what the window will look like (label, size, location) '''
     def set_appear(self):
@@ -64,7 +65,7 @@ class MyApp(QWidget):
 
 def main() -> None:
     app = QApplication([])
-    mw = MyApp()
+    mw = screenMain()
     app.exec_()
 
 main()
