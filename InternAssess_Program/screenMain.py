@@ -4,8 +4,9 @@ from PyQt5.QtWidgets import (
     QApplication, QWidget, QHBoxLayout, QVBoxLayout, QGroupBox, 
     QRadioButton, QPushButton, QLabel, QListWidget, QLineEdit, 
     QMessageBox, QStackedWidget)
+from PyQt5.QtWidgets import QComboBox, QMainWindow
 from PyQt5.QtGui import (QDoubleValidator, QIntValidator, QFont)
-from PyQt5.QtGui import (QFont)
+from PyQt5.QtGui import (QFont, QIcon)
 
 from instr import *
 from screenCustomize import *
