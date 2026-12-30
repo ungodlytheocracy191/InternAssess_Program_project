@@ -10,6 +10,7 @@ from PyQt5.QtGui import (QFont, QIcon)
 
 from instr import *
 from screenCustomize import *
+from screenSelectPreset import *
 
 class screenMain(QWidget):
     def __init__(self):
@@ -56,7 +57,7 @@ class screenMain(QWidget):
         self.hide()
 
     def start_click(self):
-        QMessageBox.information(self, "Hi", "Hi")
+        self.startWindow = screenSelectPreset(self.show)
 
     # ''' sets what the window will look like (label, size, location) '''
     def set_appear(self):
